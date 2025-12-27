@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Selector Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2328cd;
+            color: #eef20d;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(5, 27, 87, 0.3);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #051b57;
+            background-color: #eef20d;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #eef20d;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: rgba(5, 27, 87, 0.5);
+            border-radius: 5px;
+            font-size: 1.5em;
+        }
+
+        .intro-section {
+            background-color: rgba(238, 242, 13, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #eef20d;
+        }
+
+        .intro-section h3 {
+            color: #eef20d;
+            margin-bottom: 10px;
+        }
+
+        .intro-section ol, .intro-section ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        .intro-section li {
+            margin-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #eef20d;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #051b57;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #051b57;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #eef20d;
+            box-shadow: 0 0 5px rgba(238, 242, 13, 0.5);
+        }
+
+        .question-block {
+            background-color: rgba(238, 242, 13, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(238, 242, 13, 0.2);
+        }
+
+        .question-text {
+            color: #eef20d;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rating-option {
+            flex: 1;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+
+        .rating-option label {
+            display: block;
+            padding: 12px 8px;
+            background-color: rgba(5, 27, 87, 0.6);
+            color: #eef20d;
+            border: 2px solid #051b57;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .rating-option input[type="radio"]:checked + label {
+            background-color: #051b57;
+            border-color: #eef20d;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(238, 242, 13, 0.5);
+        }
+
+        .rating-option label:hover {
+            background-color: rgba(5, 27, 87, 0.8);
+            border-color: #eef20d;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            background-color: rgba(255, 107, 107, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6b6b;
+            display: none;
+        }
+
+        button {
+            background-color: #051b57;
+            color: #eef20d;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #0a2f8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .results-container {
+            display: none;
+        }
+
+        .results-header {
+            background-color: #051b57;
+            color: #eef20d;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .results-header h2 {
+            background-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        .results-header p {
+            margin-top: 10px;
+            font-size: 1.2em;
+        }
+
+        .top-categories {
+            margin-top: 30px;
+        }
+
+        .category-card {
+            background-color: rgba(238, 242, 13, 0.1);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #eef20d;
+        }
+
+        .category-card.rank-1 {
+            border-left-width: 8px;
+            background-color: rgba(238, 242, 13, 0.15);
+        }
+
+        .category-rank {
+            color: #051b57;
+            background-color: #eef20d;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .category-name {
+            font-size: 1.5em;
+            color: #eef20d;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .category-score {
+            font-size: 1.3em;
+            color: #eef20d;
+            margin-bottom: 15px;
+        }
+
+        .category-description {
+            color: rgba(238, 242, 13, 0.9);
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .alignment-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+
+        .high-alignment {
+            background-color: rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+        }
+
+        .moderate-alignment {
+            background-color: rgba(255, 193, 7, 0.3);
+            color: #ffc107;
+        }
+
+        .low-alignment {
+            background-color: rgba(244, 67, 54, 0.3);
+            color: #f44336;
+        }
+
+        .all-results {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: rgba(5, 27, 87, 0.3);
+            border-radius: 8px;
+        }
+
+        .all-results h3 {
+            color: #eef20d;
+            margin-bottom: 20px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            margin-bottom: 10px;
+            background-color: rgba(238, 242, 13, 0.05);
+            border-radius: 5px;
+        }
+
+        .result-row:nth-child(even) {
+            background-color: rgba(238, 242, 13, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.2em;
+            }
+
+            .rating-scale {
+                gap: 5px;
+            }
+
+            .rating-option {
+                min-width: 50px;
+            }
+
+            .rating-option label {
+                padding: 10px 5px;
+                font-size: 0.8em;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rating-scale {
+                flex-direction: column;
+            }
+
+            .rating-option {
+                width: 100%;
+            }
+
+            .rating-option label {
+                padding: 12px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="assessment-form">
+            <h1>Career Selector Assessment</h1>
+            
+            <div class="intro-section">
+                <h3>Welcome to the Career Selector Assessment</h3>
+                <p>This assessment will help you identify which career categories align best with your natural strengths, interests, and preferences.</p>
+                
+                <h3 style="margin-top: 20px;">How to Complete:</h3>
+                <ol>
+                    <li>Read each statement carefully</li>
+                    <li>Rate how much you agree with each statement using this scale:
+                        <ul style="margin-top: 8px;">
+                            <li><strong>1 = Strongly Disagree</strong></li>
+                            <li><strong>2 = Disagree</strong></li>
+                            <li><strong>3 = Neutral</strong></li>
+                            <li><strong>4 = Agree</strong></li>
+                            <li><strong>5 = Strongly Agree</strong></li>
+                        </ul>
+                    </li>
+                    <li>Be honest - there are no right or wrong answers</li>
+                    <li>After completing all statements, click "Calculate Results"</li>
+                </ol>
+            </div>
+
+            <div class="error-message" id="error-message">
+                Please complete all fields before submitting.
+            </div>
+
+            <form id="career-assessment-form">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+
+                <h2>Section A: Work Style & Preferences</h2>
+                
+                <div class="question-block">
+                    <div class="question-text">1. I enjoy solving complex problems using logic and analysis</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q1-1" name="q1" value="1" required>
+                            <label for="q1-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q1-2" name="q1" value="2">
+                            <label for="q1-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q1-3" name="q1" value="3">
+                            <label for="q1-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q1-4" name="q1" value="4">
+                            <label for="q1-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q1-5" name="q1" value="5">
+                            <label for="q1-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">2. I prefer creating original content over following established procedures</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q2-1" name="q2" value="1" required>
+                            <label for="q2-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q2-2" name="q2" value="2">
+                            <label for="q2-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q2-3" name="q2" value="3">
+                            <label for="q2-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q2-4" name="q2" value="4">
+                            <label for="q2-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q2-5" name="q2" value="5">
+                            <label for="q2-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">3. I get energy from helping people overcome challenges</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q3-1" name="q3" value="1" required>
+                            <label for="q3-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q3-2" name="q3" value="2">
+                            <label for="q3-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q3-3" name="q3" value="3">
+                            <label for="q3-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q3-4" name="q3" value="4">
+                            <label for="q3-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q3-5" name="q3" value="5">
+                            <label for="q3-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">4. I'm fascinated by how systems and organisations operate</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q4-1" name="q4" value="1" required>
+                            <label for="q4-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q4-2" name="q4" value="2">
+                            <label for="q4-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q4-3" name="q4" value="3">
+                            <label for="q4-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q4-4" name="q4" value="4">
+                            <label for="q4-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q4-5" name="q4" value="5">
+                            <label for="q4-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">5. I enjoy working with my hands to build or repair things</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q5-1" name="q5" value="1" required>
+                            <label for="q5-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q5-2" name="q5" value="2">
+                            <label for="q5-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q5-3" name="q5" value="3">
+                            <label for="q5-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q5-4" name="q5" value="4">
+                            <label for="q5-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q5-5" name="q5" value="5">
+                            <label for="q5-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">6. I'm naturally curious about how technology and digital tools work</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q6-1" name="q6" value="1" required>
+                            <label for="q6-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q6-2" name="q6" value="2">
+                            <label for="q6-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q6-3" name="q6" value="3">
+                            <label for="q6-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q6-4" name="q6" value="4">
+                            <label for="q6-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q6-5" name="q6" value="5">
+                            <label for="q6-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">7. I find satisfaction in teaching others new skills or concepts</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q7-1" name="q7" value="1" required>
+                            <label for="q7-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q7-2" name="q7" value="2">
+                            <label for="q7-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q7-3" name="q7" value="3">
+                            <label for="q7-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q7-4" name="q7" value="4">
+                            <label for="q7-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q7-5" name="q7" value="5">
+                            <label for="q7-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">8. I'm drawn to understanding human health and wellbeing</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q8-1" name="q8" value="1" required>
+                            <label for="q8-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q8-2" name="q8" value="2">
+                            <label for="q8-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q8-3" name="q8" value="3">
+                            <label for="q8-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q8-4" name="q8" value="4">
+                            <label for="q8-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q8-5" name="q8" value="5">
+                            <label for="q8-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">9. I enjoy analysing financial information and making data-driven decisions</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q9-1" name="q9" value="1" required>
+                            <label for="q9-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q9-2" name="q9" value="2">
+                            <label for="q9-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q9-3" name="q9" value="3">
+                            <label for="q9-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q9-4" name="q9" value="4">
+                            <label for="q9-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q9-5" name="q9" value="5">
+                            <label for="q9-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">10. I'm interested in social issues and making communities better</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q10-1" name="q10" value="1" required>
+                            <label for="q10-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q10-2" name="q10" value="2">
+                            <label for="q10-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q10-3" name="q10" value="3">
+                            <label for="q10-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q10-4" name="q10" value="4">
+                            <label for="q10-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q10-5" name="q10" value="5">
+                            <label for="q10-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">11. I love creating memorable experiences for other people</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q11-1" name="q11" value="1" required>
+                            <label for="q11-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q11-2" name="q11" value="2">
+                            <label for="q11-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q11-3" name="q11" value="3">
+                            <label for="q11-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q11-4" name="q11" value="4">
+                            <label for="q11-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q11-5" name="q11" value="5">
+                            <label for="q11-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">12. I'm interested in how things move efficiently from one place to another</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q12-1" name="q12" value="1" required>
+                            <label for="q12-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q12-2" name="q12" value="2">
+                            <label for="q12-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q12-3" name="q12" value="3">
+                            <label for="q12-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q12-4" name="q12" value="4">
+                            <label for="q12-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q12-5" name="q12" value="5">
+                            <label for="q12-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Section B: Natural Strengths</h2>
+
+                <div class="question-block">
+                    <div class="question-text">13. I'm good at spotting patterns and trends in information</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q13-1" name="q13" value="1" required>
+                            <label for="q13-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q13-2" name="q13" value="2">
+                            <label for="q13-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q13-3" name="q13" value="3">
+                            <label for="q13-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q13-4" name="q13" value="4">
+                            <label for="q13-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q13-5" name="q13" value="5">
+                            <label for="q13-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">14. I have a strong visual sense and eye for design</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q14-1" name="q14" value="1" required>
+                            <label for="q14-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q14-2" name="q14" value="2">
+                            <label for="q14-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q14-3" name="q14" value="3">
+                            <label for="q14-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q14-4" name="q14" value="4">
+                            <label for="q14-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q14-5" name="q14" value="5">
+                            <label for="q14-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">15. People often come to me when they need emotional support</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q15-1" name="q15" value="1" required>
+                            <label for="q15-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q15-2" name="q15" value="2">
+                            <label for="q15-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q15-3" name="q15" value="3">
+                            <label for="q15-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q15-4" name="q15" value="4">
+                            <label for="q15-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q15-5" name="q15" value="5">
+                            <label for="q15-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">16. I'm comfortable taking calculated risks to achieve goals</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q16-1" name="q16" value="1" required>
+                            <label for="q16-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q16-2" name="q16" value="2">
+                            <label for="q16-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q16-3" name="q16" value="3">
+                            <label for="q16-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q16-4" name="q16" value="4">
+                            <label for="q16-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q16-5" name="q16" value="5">
+                            <label for="q16-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">17. I'm skilled at working with tools, equipment, or machinery</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q17-1" name="q17" value="1" required>
+                            <label for="q17-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q17-2" name="q17" value="2">
+                            <label for="q17-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q17-3" name="q17" value="3">
+                            <label for="q17-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q17-4" name="q17" value="4">
+                            <label for="q17-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q17-5" name="q17" value="5">
+                            <label for="q17-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">18. I can troubleshoot technical problems methodically</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q18-1" name="q18" value="1" required>
+                            <label for="q18-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q18-2" name="q18" value="2">
+                            <label for="q18-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q18-3" name="q18" value="3">
+                            <label for="q18-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q18-4" name="q18" value="4">
+                            <label for="q18-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q18-5" name="q18" value="5">
+                            <label for="q18-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">19. I'm patient and good at explaining things clearly</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q19-1" name="q19" value="1" required>
+                            <label for="q19-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q19-2" name="q19" value="2">
+                            <label for="q19-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q19-3" name="q19" value="3">
+                            <label for="q19-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q19-4" name="q19" value="4">
+                            <label for="q19-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q19-5" name="q19" value="5">
+                            <label for="q19-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">20. I remain calm and focused in high-pressure medical situations</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q20-1" name="q20" value="1" required>
+                            <label for="q20-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q20-2" name="q20" value="2">
+                            <label for="q20-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q20-3" name="q20" value="3">
+                            <label for="q20-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q20-4" name="q20" value="4">
+                            <label for="q20-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q20-5" name="q20" value="5">
+                            <label for="q20-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">21. I'm detail-oriented when working with numbers and finances</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q21-1" name="q21" value="1" required>
+                            <label for="q21-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q21-2" name="q21" value="2">
+                            <label for="q21-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q21-3" name="q21" value="3">
+                            <label for="q21-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q21-4" name="q21" value="4">
+                            <label for="q21-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q21-5" name="q21" value="5">
+                            <label for="q21-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">22. I'm good at bringing people together for a common cause</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q22-1" name="q22" value="1" required>
+                            <label for="q22-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q22-2" name="q22" value="2">
+                            <label for="q22-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q22-3" name="q22" value="3">
+                            <label for="q22-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q22-4" name="q22" value="4">
+                            <label for="q22-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q22-5" name="q22" value="5">
+                            <label for="q22-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">23. I'm naturally hospitable and make people feel welcome</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q23-1" name="q23" value="1" required>
+                            <label for="q23-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q23-2" name="q23" value="2">
+                            <label for="q23-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q23-3" name="q23" value="3">
+                            <label for="q23-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q23-4" name="q23" value="4">
+                            <label for="q23-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q23-5" name="q23" value="5">
+                            <label for="q23-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">24. I'm organised and good at coordinating multiple moving parts</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q24-1" name="q24" value="1" required>
+                            <label for="q24-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q24-2" name="q24" value="2">
+                            <label for="q24-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q24-3" name="q24" value="3">
+                            <label for="q24-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q24-4" name="q24" value="4">
+                            <label for="q24-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q24-5" name="q24" value="5">
+                            <label for="q24-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Section C: Subject & Activity Preferences</h2>
+
+                <div class="question-block">
+                    <div class="question-text">25. At school, I enjoyed Maths, Computer Science, or IT most</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q25-1" name="q25" value="1" required>
+                            <label for="q25-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q25-2" name="q25" value="2">
+                            <label for="q25-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q25-3" name="q25" value="3">
+                            <label for="q25-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q25-4" name="q25" value="4">
+                            <label for="q25-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q25-5" name="q25" value="5">
+                            <label for="q25-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">26. I loved Art, Design, Drama, or English at school</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q26-1" name="q26" value="1" required>
+                            <label for="q26-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q26-2" name="q26" value="2">
+                            <label for="q26-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q26-3" name="q26" value="3">
+                            <label for="q26-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q26-4" name="q26" value="4">
+                            <label for="q26-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q26-5" name="q26" value="5">
+                            <label for="q26-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">27. I was drawn to Life Sciences, Biology, or subjects about people</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q27-1" name="q27" value="1" required>
+                            <label for="q27-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q27-2" name="q27" value="2">
+                            <label for="q27-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q27-3" name="q27" value="3">
+                            <label for="q27-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q27-4" name="q27" value="4">
+                            <label for="q27-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q27-5" name="q27" value="5">
+                            <label for="q27-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">28. I enjoyed Business Studies, Economics, or Accounting</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q28-1" name="q28" value="1" required>
+                            <label for="q28-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q28-2" name="q28" value="2">
+                            <label for="q28-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q28-3" name="q28" value="3">
+                            <label for="q28-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q28-4" name="q28" value="4">
+                            <label for="q28-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q28-5" name="q28" value="5">
+                            <label for="q28-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">29. I preferred practical, hands-on subjects over theory</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q29-1" name="q29" value="1" required>
+                            <label for="q29-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q29-2" name="q29" value="2">
+                            <label for="q29-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q29-3" name="q29" value="3">
+                            <label for="q29-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q29-4" name="q29" value="4">
+                            <label for="q29-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q29-5" name="q29" value="5">
+                            <label for="q29-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">30. I found Physical Science and Maths most interesting</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q30-1" name="q30" value="1" required>
+                            <label for="q30-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q30-2" name="q30" value="2">
+                            <label for="q30-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q30-3" name="q30" value="3">
+                            <label for="q30-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q30-4" name="q30" value="4">
+                            <label for="q30-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q30-5" name="q30" value="5">
+                            <label for="q30-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">31. I enjoyed being a peer tutor or helping classmates understand concepts</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q31-1" name="q31" value="1" required>
+                            <label for="q31-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q31-2" name="q31" value="2">
+                            <label for="q31-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q31-3" name="q31" value="3">
+                            <label for="q31-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q31-4" name="q31" value="4">
+                            <label for="q31-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q31-5" name="q31" value="5">
+                            <label for="q31-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">32. I was interested in how the human body functions</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q32-1" name="q32" value="1" required>
+                            <label for="q32-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q32-2" name="q32" value="2">
+                            <label for="q32-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q32-3" name="q32" value="3">
+                            <label for="q32-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q32-4" name="q32" value="4">
+                            <label for="q32-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q32-5" name="q32" value="5">
+                            <label for="q32-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">33. I enjoyed working with spreadsheets, budgets, or financial data</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q33-1" name="q33" value="1" required>
+                            <label for="q33-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q33-2" name="q33" value="2">
+                            <label for="q33-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q33-3" name="q33" value="3">
+                            <label for="q33-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q33-4" name="q33" value="4">
+                            <label for="q33-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q33-5" name="q33" value="5">
+                            <label for="q33-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">34. I was involved in community service or social awareness activities</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q34-1" name="q34" value="1" required>
+                            <label for="q34-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q34-2" name="q34" value="2">
+                            <label for="q34-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q34-3" name="q34" value="3">
+                            <label for="q34-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q34-4" name="q34" value="4">
+                            <label for="q34-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q34-5" name="q34" value="5">
+                            <label for="q34-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">35. I enjoyed organising events or activities for others</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q35-1" name="q35" value="1" required>
+                            <label for="q35-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q35-2" name="q35" value="2">
+                            <label for="q35-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q35-3" name="q35" value="3">
+                            <label for="q35-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q35-4" name="q35" value="4">
+                            <label for="q35-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q35-5" name="q35" value="5">
+                            <label for="q35-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">36. I was interested in Geography, especially logistics and trade</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q36-1" name="q36" value="1" required>
+                            <label for="q36-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q36-2" name="q36" value="2">
+                            <label for="q36-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q36-3" name="q36" value="3">
+                            <label for="q36-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q36-4" name="q36" value="4">
+                            <label for="q36-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q36-5" name="q36" value="5">
+                            <label for="q36-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Section D: Work Environment & Values</h2>
+
+                <div class="question-block">
+                    <div class="question-text">37. I'd prefer working with data and systems over direct customer contact</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q37-1" name="q37" value="1" required>
+                            <label for="q37-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q37-2" name="q37" value="2">
+                            <label for="q37-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q37-3" name="q37" value="3">
+                            <label for="q37-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q37-4" name="q37" value="4">
+                            <label for="q37-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q37-5" name="q37" value="5">
+                            <label for="q37-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">38. I want a career where I can express creativity daily</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q38-1" name="q38" value="1" required>
+                            <label for="q38-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q38-2" name="q38" value="2">
+                            <label for="q38-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q38-3" name="q38" value="3">
+                            <label for="q38-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q38-4" name="q38" value="4">
+                            <label for="q38-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q38-5" name="q38" value="5">
+                            <label for="q38-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">39. Making a difference in people's lives is my top priority</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q39-1" name="q39" value="1" required>
+                            <label for="q39-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q39-2" name="q39" value="2">
+                            <label for="q39-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q39-3" name="q39" value="3">
+                            <label for="q39-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q39-4" name="q39" value="4">
+                            <label for="q39-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q39-5" name="q39" value="5">
+                            <label for="q39-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">40. I'm motivated by commercial success and business growth</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q40-1" name="q40" value="1" required>
+                            <label for="q40-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q40-2" name="q40" value="2">
+                            <label for="q40-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q40-3" name="q40" value="3">
+                            <label for="q40-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q40-4" name="q40" value="4">
+                            <label for="q40-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q40-5" name="q40" value="5">
+                            <label for="q40-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">41. I want to see tangible results from my physical work</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q41-1" name="q41" value="1" required>
+                            <label for="q41-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q41-2" name="q41" value="2">
+                            <label for="q41-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q41-3" name="q41" value="3">
+                            <label for="q41-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q41-4" name="q41" value="4">
+                            <label for="q41-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q41-5" name="q41" value="5">
+                            <label for="q41-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">42. I'm excited by innovation and cutting-edge technology</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q42-1" name="q42" value="1" required>
+                            <label for="q42-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q42-2" name="q42" value="2">
+                            <label for="q42-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q42-3" name="q42" value="3">
+                            <label for="q42-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q42-4" name="q42" value="4">
+                            <label for="q42-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q42-5" name="q42" value="5">
+                            <label for="q42-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">43. I'd be fulfilled watching others grow and develop</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q43-1" name="q43" value="1" required>
+                            <label for="q43-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q43-2" name="q43" value="2">
+                            <label for="q43-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q43-3" name="q43" value="3">
+                            <label for="q43-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q43-4" name="q43" value="4">
+                            <label for="q43-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q43-5" name="q43" value="5">
+                            <label for="q43-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">44. I want to work in healthcare helping people heal</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q44-1" name="q44" value="1" required>
+                            <label for="q44-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q44-2" name="q44" value="2">
+                            <label for="q44-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q44-3" name="q44" value="3">
+                            <label for="q44-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q44-4" name="q44" value="4">
+                            <label for="q44-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q44-5" name="q44" value="5">
+                            <label for="q44-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">45. I value professional environments with clear regulations</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q45-1" name="q45" value="1" required>
+                            <label for="q45-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q45-2" name="q45" value="2">
+                            <label for="q45-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q45-3" name="q45" value="3">
+                            <label for="q45-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q45-4" name="q45" value="4">
+                            <label for="q45-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q45-5" name="q45" value="5">
+                            <label for="q45-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">46. I'm driven by purpose and social impact over profit</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q46-1" name="q46" value="1" required>
+                            <label for="q46-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q46-2" name="q46" value="2">
+                            <label for="q46-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q46-3" name="q46" value="3">
+                            <label for="q46-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q46-4" name="q46" value="4">
+                            <label for="q46-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q46-5" name="q46" value="5">
+                            <label for="q46-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">47. I'd love working in dynamic, guest-facing roles</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q47-1" name="q47" value="1" required>
+                            <label for="q47-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q47-2" name="q47" value="2">
+                            <label for="q47-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q47-3" name="q47" value="3">
+                            <label for="q47-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q47-4" name="q47" value="4">
+                            <label for="q47-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q47-5" name="q47" value="5">
+                            <label for="q47-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">48. I'm interested in global trade and supply chains</div>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="q48-1" name="q48" value="1" required>
+                            <label for="q48-1">1<br>Strongly<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q48-2" name="q48" value="2">
+                            <label for="q48-2">2<br>Disagree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q48-3" name="q48" value="3">
+                            <label for="q48-3">3<br>Neutral</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q48-4" name="q48" value="4">
+                            <label for="q48-4">4<br>Agree</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="q48-5" name="q48" value="5">
+                            <label for="q48-5">5<br>Strongly<br>Agree</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">Calculate Results</button>
+            </form>
+        </div>
+
+        <div class="results-container" id="results-container">
+            <div class="results-header">
+                <h2>Your Career Assessment Results</h2>
+                <p id="user-name-display"></p>
+            </div>
+
+            <div class="top-categories" id="top-categories"></div>
+
+            <div class="all-results">
+                <h3>All Category Scores</h3>
+                <div id="all-scores"></div>
+            </div>
+
+            <button onclick="window.location.reload()">Take Assessment Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Category definitions with scoring logic
+        const categories = {
+            'Technology & Digital': {
+                questions: [1, 6, 13, 18, 25, 37, 42],
+                maxScore: 35,
+                description: 'You have strong alignment with technology and digital careers. Your analytical thinking, curiosity about technology, and ability to troubleshoot technical problems make you well-suited for roles in software development, IT, data science, cybersecurity, and digital innovation.'
+            },
+            'Creative & Media': {
+                questions: [2, 14, 26, 38],
+                maxScore: 20,
+                description: 'Your creative strengths and visual sensibility align well with careers in the creative industries. Consider roles in graphic design, content creation, marketing, advertising, media production, UX/UI design, or artistic fields where you can express your creativity daily.'
+            },
+            'Business & Entrepreneurship': {
+                questions: [4, 16, 28, 40],
+                maxScore: 20,
+                description: 'You show strong business acumen and entrepreneurial potential. Your understanding of organizational systems, risk-taking ability, and motivation by commercial success suggest careers in business management, entrepreneurship, consulting, or strategic planning.'
+            },
+            'Healthcare & Wellness': {
+                questions: [8, 20, 27, 32, 39, 44],
+                maxScore: 30,
+                description: 'You have a natural orientation toward healthcare and helping others heal. Your interest in human health, ability to remain calm under pressure, and desire to make a difference position you well for careers in medicine, nursing, therapy, public health, or wellness coaching.'
+            },
+            'Education & Training': {
+                questions: [7, 19, 31, 43],
+                maxScore: 20,
+                description: 'Teaching and developing others energizes you. Your patience, clarity in explanation, and fulfillment from watching others grow make you well-suited for careers in education, training, coaching, corporate learning and development, or instructional design.'
+            },
+            'Engineering & Manufacturing': {
+                questions: [5, 17, 30, 41],
+                maxScore: 20,
+                description: 'You have strong engineering aptitude with hands-on skills and scientific interest. Consider careers in mechanical, electrical, or civil engineering, product design, manufacturing, industrial processes, or technical project management.'
+            },
+            'Finance & Professional Services': {
+                questions: [9, 21, 33, 45],
+                maxScore: 20,
+                description: 'Your analytical approach to finances and attention to detail suit you for professional services. Explore careers in accounting, financial analysis, auditing, tax consulting, investment banking, or financial planning where precision and regulations matter.'
+            },
+            'Social Impact & Public Service': {
+                questions: [10, 22, 34, 46],
+                maxScore: 20,
+                description: 'You\'re driven by purpose and community impact. Your ability to unite people for common causes and interest in social issues align with careers in non-profit management, community development, social work, public policy, or advocacy.'
+            },
+            'Hospitality & Tourism': {
+                questions: [11, 23, 35, 47],
+                maxScore: 20,
+                description: 'Creating experiences and welcoming others is your strength. Consider careers in hotel management, event planning, tourism, restaurant management, customer experience, or hospitality consulting where you can make people feel valued.'
+            },
+            'Trades & Skilled Services': {
+                questions: [5, 17, 29, 41],
+                maxScore: 20,
+                description: 'Your hands-on skills and preference for practical work over theory suit you for skilled trades. Explore careers in plumbing, electrical work, carpentry, automotive repair, HVAC, construction, or other trades where you see tangible results.'
+            },
+            'Science & Research': {
+                questions: [1, 13, 25, 30],
+                maxScore: 20,
+                description: 'Your analytical mind and pattern recognition abilities align with scientific research. Consider careers in laboratory research, data analysis, scientific writing, quality control, or research and development across various scientific disciplines.'
+            },
+            'Transport & Logistics': {
+                questions: [12, 24, 36, 48],
+                maxScore: 20,
+                description: 'Your interest in movement efficiency and organizational skills suit logistics careers. Explore opportunities in supply chain management, transportation planning, distribution, operations management, or global trade coordination.'
+            }
+        };
+
+        const categoryDescriptions = {
+            'High': 'This category is an excellent match for your strengths, interests, and values. Explore career options within this field thoroughly.',
+            'Moderate': 'You have some alignment with this category. Consider it as a secondary option or look for hybrid roles that combine elements from your top categories.',
+            'Low': 'This category may not align well with your current preferences, though interests can develop over time.'
+        };
+
+        document.getElementById('career-assessment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            const name = document.getElementById('name').value.trim();
+            if (!name) {
+                showError('Please enter your name');
+                return;
+            }
+
+            // Check if all questions are answered
+            for (let i = 1; i <= 48; i++) {
+                const answer = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!answer) {
+                    showError(`Please answer question ${i}`);
+                    return;
+                }
+            }
+
+            // Calculate scores
+            const scores = calculateScores();
+            
+            // Display results
+            displayResults(name, scores);
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function calculateScores() {
+            const scores = {};
+            
+            for (const [category, config] of Object.entries(categories)) {
+                let totalScore = 0;
+                
+                config.questions.forEach(questionNum => {
+                    const answer = document.querySelector(`input[name="q${questionNum}"]:checked`);
+                    if (answer) {
+                        totalScore += parseInt(answer.value);
+                    }
+                });
+                
+                const percentage = Math.round((totalScore / config.maxScore) * 100);
+                
+                scores[category] = {
+                    raw: totalScore,
+                    max: config.maxScore,
+                    percentage: percentage,
+                    description: config.description
+                };
+            }
+            
+            return scores;
+        }
+
+        function displayResults(name, scores) {
+            // Hide form, show results
+            document.getElementById('assessment-form').style.display = 'none';
+            document.getElementById('results-container').style.display = 'block';
+            
+            // Display name
+            document.getElementById('user-name-display').textContent = `Assessment for: ${name}`;
+            
+            // Sort categories by percentage
+            const sortedCategories = Object.entries(scores).sort((a, b) => b[1].percentage - a[1].percentage);
+            
+            // Display top 3 categories
+            const topCategoriesDiv = document.getElementById('top-categories');
+            topCategoriesDiv.innerHTML = '<h2>Your Top 3 Career Categories</h2>';
+            
+            for (let i = 0; i < Math.min(3, sortedCategories.length); i++) {
+                const [category, data] = sortedCategories[i];
+                const alignment = getAlignmentLevel(data.percentage);
+                
+                const categoryCard = document.createElement('div');
+                categoryCard.className = `category-card ${i === 0 ? 'rank-1' : ''}`;
+                categoryCard.innerHTML = `
+                    <div class="category-rank">Rank #${i + 1}</div>
+                    <div class="category-name">${category}</div>
+                    <div class="category-score">
+                        ${data.percentage}% Match
+                        <span class="alignment-indicator ${alignment.toLowerCase()}-alignment">${alignment} Alignment</span>
+                    </div>
+                    <div class="category-description">${data.description}</div>
+                    <div class="category-description" style="margin-top: 15px; font-style: italic;">
+                        ${categoryDescriptions[alignment]}
+                    </div>
+                `;
+                topCategoriesDiv.appendChild(categoryCard);
+            }
+            
+            // Display all scores
+            const allScoresDiv = document.getElementById('all-scores');
+            allScoresDiv.innerHTML = '';
+            
+            sortedCategories.forEach(([category, data]) => {
+                const resultRow = document.createElement('div');
+                resultRow.className = 'result-row';
+                resultRow.innerHTML = `
+                    <span>${category}</span>
+                    <span><strong>${data.percentage}%</strong> (${data.raw}/${data.max})</span>
+                `;
+                allScoresDiv.appendChild(resultRow);
+            });
+            
+            // Scroll to top of results
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getAlignmentLevel(percentage) {
+            if (percentage >= 70) return 'High';
+            if (percentage >= 50) return 'Moderate';
+            return 'Low';
+        }
+    </script>
+</body>
+</html>
